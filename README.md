@@ -22,6 +22,26 @@ See:
 - npm run build — production build
 - npm run preview — preview build
 
+## Deployment
+
+Two options:
+
+1) Cloudflare Workers + [assets] (configured)
+- Requires Wrangler 4.33+
+- From this folder:
+  - npm install
+  - wrangler deploy
+- Wrangler will build (via [build] command) and upload ./dist as assets. The Worker in workers-site/index.js serves them with SPA fallback.
+
+2) Cloudflare Pages (simplest for static sites)
+- npm install && npm run build
+- wrangler pages deploy dist --project-name unified-site
+
+If deploy fails, try:
+- Set WRANGLER_LOG=debug and rerun to see detailed output
+- wrangler whoami to verify auth
+- wrangler version to confirm >= 4.33
+
 ## Notes
 - Demos are lazy-loaded to keep core pages fast.
 - Keep attributions for any reused assets (see Credits section when added).
